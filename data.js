@@ -56,7 +56,13 @@ const SITE = {
     "What I care about is technical precision. Colour and camera movement above everything else: if a shot doesn't hold up on that level, it doesn't go out.",
     "I work alone, which keeps the day light on set and the look consistent across everything you get back. After an event you have the stills within 24 hours and the first cut within 48."
   ],
-  aboutImage: "portrait.jpg",          /* liegt in media/about/ */
+  /* Bilder neben dem About-Text - liegen in media/about/ und wechseln sich ab.
+     focus: welcher Bildteil im Ausschnitt bleibt (z. B. "70% 50%" = etwas rechts). */
+  aboutImages: [
+    { file: "portrait.jpg" },
+    { file: "bts-cle.jpg", focus: "72% 50%" }
+  ],
+  aboutInterval: 5,                   /* Sekunden pro Bild */
 
   stats: [
     { big: "2018", label: "Shooting since" },

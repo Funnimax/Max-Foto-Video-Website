@@ -168,7 +168,15 @@ section{padding:clamp(64px,10vh,132px) 0}
 .logos img{display:block;width:auto;opacity:.72;transition:opacity .3s}
 .logos img:hover{opacity:1}
 .logos+p{margin-top:12px}
-.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#141416}
+.about figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.4s ease}
+.about figure img.on{opacity:1}
+/* kleine Punkte unten: zeigen, welches Bild gerade da ist; klickbar */
+.about .dots{position:absolute;left:16px;bottom:14px;display:flex;gap:7px;z-index:1;filter:drop-shadow(0 0 3px rgba(0,0,0,.7))}
+.about .dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.4);transition:background .3s,transform .3s}
+.about .dots button.on{background:#fff;transform:scale(1.25)}
 
 /* ========== LEISTUNGEN ========== */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -309,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;font-size:12px;color:var
       <div class="stats" id="stats"></div>
       <div class="credits" id="credits"></div>
     </div>
-    <figure class="r"><img id="aboutImg" alt="" loading="lazy"></figure>
+    <figure class="r" id="aboutFig"></figure>
   </div>
 </section>
 
@@ -429,7 +437,30 @@ footer .wrap{display:flex;justify-content:space-between;font-size:12px;color:var
   /* ---------- Über mich ---------- */
   $('#aboutTitle').textContent = SITE.aboutTitle;
   $('#aboutText').innerHTML = SITE.aboutText.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
-  $('#aboutImg').src = M.about(SITE.aboutImage);
+  /* About-Bilder: blenden im Abstand von aboutInterval Sekunden ineinander */
+  (function () {
+    var list = SITE.aboutImages || [{ file: SITE.aboutImage }];
+    var fig = $('#aboutFig'), cur = 0, timer = null;
+    fig.innerHTML = list.map(function (b, i) {
+      return '<img src="' + esc(M.about(b.file)) + '" alt="' + (i ? '' : 'Max Behr') + '"' +
+             (i ? ' loading="lazy"' : '') + (b.focus ? ' style="object-position:' + esc(b.focus) + '"' : '') +
+             (i === 0 ? ' class="on"' : '') + '>';
+    }).join('') + (list.length > 1 ? '<div class="dots">' + list.map(function (b, i) {
+      return '<button class="' + (i === 0 ? 'on' : '') + '" aria-label="Bild ' + (i + 1) + '"></button>';
+    }).join('') + '</div>' : '');
+    if (list.length < 2) return;
+    var imgs = fig.querySelectorAll('img'), dots = fig.querySelectorAll('.dots button');
+    function show(n) {
+      imgs[cur].classList.remove('on'); dots[cur].classList.remove('on');
+      cur = (n + list.length) % list.length;
+      imgs[cur].classList.add('on'); dots[cur].classList.add('on');
+    }
+    function start() { stop(); timer = setInterval(function () { show(cur + 1); }, (SITE.aboutInterval || 5) * 1000); }
+    function stop() { clearInterval(timer); }
+    [].forEach.call(dots, function (d, i) { d.addEventListener('click', function () { show(i); start(); }); });
+    /* nur laufen lassen, solange das Bild im Blick ist */
+    new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }, { threshold: .2 }).observe(fig);
+  })();
   $('#credits').innerHTML = (SITE.credits || []).map(function (c) {
     var logos = '', open = false;
     (c.logos || []).forEach(function (l) {
