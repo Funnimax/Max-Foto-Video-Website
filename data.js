@@ -76,10 +76,11 @@ const SITE = {
     /* logos: liegen in media/clients/ - weiss auf transparent (PNG oder SVG).
        h:     Hoehe am Desktop in Pixeln (Handy etwas kleiner).
        stack: true = steht mit dem direkt folgenden stack-Logo untereinander.
+       hidden: true = wird nicht angezeigt (zum Wieder-Einblenden einfach entfernen).
        Gibt es fuer einen Namen kein Logo, einfach nur in names eintragen. */
     { label: "Selected clients",
       logos: [
-        { file: "mercedes-benz.png",        name: "Mercedes-Benz",          h: 62 },
+        { file: "mercedes-benz.png",        name: "Mercedes-Benz",          h: 62, hidden: true },
         { file: "naspa.png",                name: "Nassauische Sparkasse",  h: 52 },
         { file: "mercedes-benz-museum.png", name: "Mercedes-Benz Museum",   h: 30 },
         { file: "jlu-giessen.png",          name: "Justus-Liebig-Universit\u00e4t Gie\u00dfen", h: 38 }
