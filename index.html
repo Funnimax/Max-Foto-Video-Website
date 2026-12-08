@@ -433,6 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;font-size:12px;color:var
   $('#credits').innerHTML = (SITE.credits || []).map(function (c) {
     var logos = '', open = false;
     (c.logos || []).forEach(function (l) {
+      if (l.hidden) return;                     /* ausgeblendet */
       if (l.stack && !open) { logos += '<span class="stack">'; open = true; }
       if (!l.stack && open) { logos += '</span>'; open = false; }
       logos += '<img src="' + esc(M.client(l.file)) + '" alt="' + esc(l.name) + '" title="' + esc(l.name) + '"' +
