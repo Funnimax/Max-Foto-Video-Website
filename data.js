@@ -86,8 +86,12 @@ const SITE = {
         { file: "jlu-giessen.png",          name: "Justus-Liebig-Universit\u00e4t Gie\u00dfen", h: 38 }
       ],
       names: [] },
+    /* Ein Name mit Link: { name: "...", link: "https://..." } - der Name wird klickbar. */
     { label: "Published in",
-      names: ["Auto Bild", "Stuttgarter Zeitung", "Sindelfinger Zeitung", "GV-Praxis"] }
+      names: [
+        { name: "Wiesbadener Kurier",
+          link: "https://www.wiesbadener-kurier.de/lokales/wiesbaden/stadt-wiesbaden/wunschbaum-warnwesten-und-wiesbadenliebe-7471075" },
+        "Auto Bild", "Stuttgarter Zeitung", "Sindelfinger Zeitung", "GV-Praxis"] }
   ],
   /* ---------- Leistungen ---------- */
   services: [
