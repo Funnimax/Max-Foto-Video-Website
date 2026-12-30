@@ -91,7 +91,14 @@ const SITE = {
       names: [
         { name: "Wiesbadener Kurier",
           link: "https://www.wiesbadener-kurier.de/lokales/wiesbaden/stadt-wiesbaden/wunschbaum-warnwesten-und-wiesbadenliebe-7471075" },
-        "Auto Bild", "Stuttgarter Zeitung", "Sindelfinger Zeitung", "GV-Praxis"] }
+        { name: "Auto Bild",
+          link: "https://www.youtube.com/watch?v=ERPvjFmqn_U&t=403s" },
+        { name: "Stuttgarter Zeitung",
+          link: "https://www.stuttgarter-zeitung.de/wirtschaft/werk-sindelfingen-ergaenzung-statt-kantinenersatz-mercedes-erprobt-autonomen-kochroboter-79330294.html" },
+        { name: "Sindelfinger Zeitung",
+          link: "https://www.szbz.de/nachrichten/artikel/ki-in-der-kueche-bei-mercedes-in-sindelfingen-kocht-der-roboter" },
+        { name: "GV-Praxis",
+          link: "https://gvpraxis.food-service.de/gvpraxis/news/circus--mercedes-benz-bei-mercedes-kocht-ab-sofort-ein-roboter-67595" }] }
   ],
   /* ---------- Leistungen ---------- */
   services: [
